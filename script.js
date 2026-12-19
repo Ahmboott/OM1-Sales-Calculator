@@ -11,30 +11,26 @@ const products = [
     { name: "Cheese Delight", price: 30 }
 ];
 
-const peso = amount =>
-    "₱" + amount.toFixed(2);
+const peso = amount => "₱" + amount.toFixed(2);
 
 function loadProducts() {
     const list = document.getElementById("productList");
+    list.innerHTML = "";
 
     products.forEach((product, index) => {
         list.innerHTML += `
             <tr>
                 <td>${product.name}</td>
-                <td>${peso(product.price)}</td>
+                <td>₱${product.price.toFixed(2)}</td>
                 <td>
-                    <input
-                        type="number"
+                    <input type="number"
                         min="0"
                         step="1"
                         value="0"
                         id="qty${index}"
-                        oninput="calculateTotal()"
-                    >
+                        oninput="calculateTotal()">
                 </td>
-                <td id="subtotal${index}">
-                    ₱0.00
-                </td>
+                <td id="subtotal${index}">₱0.00</td>
             </tr>
         `;
     });
@@ -49,8 +45,6 @@ function calculateTotal() {
         const quantity = Number(input.value);
 
         if (!Number.isSafeInteger(quantity) || quantity < 0) {
-            document.getElementById("subtotal" + index)
-                .textContent = "Invalid quantity";
             return;
         }
 
@@ -59,15 +53,15 @@ function calculateTotal() {
         grandTotal += subtotal;
         totalItems += quantity;
 
-        document.getElementById("subtotal" + index)
-            .textContent = peso(subtotal);
+        document.getElementById("subtotal" + index).textContent =
+            peso(subtotal);
     });
 
     document.getElementById("grandTotal").textContent =
         peso(grandTotal);
 
     document.getElementById("totalItems").textContent =
-        totalItems.toLocaleString();
+        totalItems;
 }
 
 function resetCalculator() {
