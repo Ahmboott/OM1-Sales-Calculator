@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Sales Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🥖 Bakery Sales Calculator</h1>
+    <p>Enter the quantity of each product sold.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody id="productList"></tbody>
+    </table>
+
+    <div class="summary">
+        <div>
+            <h3>Total Items</h3>
+            <h2 id="totalItems">0</h2>
+        </div>
+
+        <div>
+            <h3>Amount to Pay</h3>
+            <h2 id="grandTotal">₱0.00</h2>
+        </div>
+    </div>
+
+    <button onclick="resetCalculator()">Reset Calculator</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
