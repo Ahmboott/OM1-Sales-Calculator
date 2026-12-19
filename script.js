@@ -2,7 +2,7 @@
 const products = [
     { name: "Classic Monai", price: 50 },
     { name: "Loaf Bread", price: 60 },
-    { name: "Sliced Round", price: 35 },
+    { name: "Sliced Round", price: 30 },
     { name: "Ube", price: 60 },
     { name: "Mongo", price: 60 },
     { name: "Cheese Bread", price: 45 },
